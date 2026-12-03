@@ -7,11 +7,11 @@ name: Release
   workflow_dispatch:
     inputs:
       tag_name:
-        description: "Release tag, for example v1.0.0"
+        description: "Тег выпуска, например v1.0.0"
         required: true
         type: string
       prerelease:
-        description: "Mark this release as a prerelease"
+        description: "Отметить выпуск как предварительный"
         required: false
         default: false
         type: boolean
@@ -88,7 +88,7 @@ jobs:
             "--title",
             "File Opener $env:RELEASE_TAG",
             "--notes",
-            "Windows executable built by GitHub Actions.",
+            "Скачайте ``$env:ASSET_NAME`` в разделе **Assets** и запустите файл. [Инструкция и горячие клавиши](https://github.com/${{ github.repository }}#как-начать).",
             "--target",
             $env:GITHUB_SHA
           )
